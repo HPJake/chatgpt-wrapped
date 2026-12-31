@@ -1,0 +1,4 @@
+interface:
+  display_name: "ChatGPT 年度回顾"
+  short_description: "从用户记忆和对话制作带有专属插画、勋章、角色和来信的互动年度回顾"
+  default_prompt: "Use $chatgpt-wrapped to create my interactive HTML recap for this year from available memories and conversations. Use my usual language. Include my catchphrase and most-used word, then the GPT nickname scene. End the chat reply with known and unknown information."

@@ -1,0 +1,17 @@
+# Keep private inputs and generated recaps out of git.
+*.html
+!assets/layout.html
+*.json
+!assets/en.json
+!assets/zh.json
+*.jsonl
+*.zip
+*.env
+.env.*
+private/
+output/
+exports/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
