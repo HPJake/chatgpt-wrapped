@@ -8,6 +8,11 @@ import math
 import re
 import xml.etree.ElementTree as ET
 
+if __package__:
+    from .words import is_content_word
+else:
+    from words import is_content_word
+
 ASSETS = Path(__file__).resolve().parent.parent / 'assets'
 
 
@@ -80,6 +85,9 @@ def validate(data):
             v[field] = None
             continue
         item = text_fields(entry, 'kind text')
+        if field == 'word':
+            check(is_content_word(item['text']),
+                  'voice.word must be a meaningful content word. Filter stop words and recount, or use null if no grounded choice remains.')
         check(item['kind'] in kinds, 'Invalid voice.' + field + ' kind. Choose from ' + ', '.join(kinds))
         v[field] = item
     if v['phrase'] or v['word']:

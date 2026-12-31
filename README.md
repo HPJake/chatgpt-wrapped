@@ -4,10 +4,9 @@
 
 [中文](#中文)　·　[English](#english)　·　[下载 ZIP / Download ZIP](https://github.com/HPJake/chatgpt-wrapped/archive/refs/heads/main.zip)
 
-<p align="center">
-  <img src="assets/dawn.png" width="49%" alt="海边日出 · Sunrise by the sea">
-  <img src="assets/evening.png" width="49%" alt="星空下的海岸 · The coast at night">
-</p>
+[导出聊天记录](#如何从-chatgpt-导出聊天记录)　·　[Export your chat history](#how-to-export-your-chatgpt-history)
+
+![ChatGPT 年度回顾首页 · ChatGPT Wrapped opening screen](docs/cover.png)
 
 ## 中文
 
@@ -35,7 +34,7 @@ git clone https://github.com/HPJake/chatgpt-wrapped.git "$HOME/.codex/skills/cha
 
 ```text
 $chatgpt-wrapped 帮我做今年的 ChatGPT 年度回顾。用简体中文，先从你能看到的记忆和对话开始。
-找找我的口头禅和最常用的词。写信时，挑一件我自己可能已经忘了的小事。最后给我一份离线 HTML。
+找找我的口头禅和最常用的实词。写信时，挑一件我自己可能已经忘了的小事。最后给我一份离线 HTML。
 ```
 
 ### 你会看到什么
@@ -53,9 +52,25 @@ $chatgpt-wrapped 帮我做今年的 ChatGPT 年度回顾。用简体中文，先
 ### 需要提供哪些数据
 
 - **只有记忆或零散对话也可以做。** Skill 只能使用本次环境中可见且你授权的材料。记忆不足时，可以补充一段真实经历。只有一句原话时会如实标注，资料不足以排名时会选一个有依据的关键词。
-- **想看统计时**，可以提供覆盖指定时段的个人 `conversations.json` 和时区，并说明资料范围。口头禅看不同对话中的重复表达，最常用词看分词后的实际次数。图片记录不完整时，未知数量不会填成零。
+- **想看统计时**，可以按下方步骤提供聊天记录和时区。词频统计会先排除“的、了、啊”等虚词、语气词和无意义片段。口头禅保留原话。图片记录不完整时，未知数量不会填成零。
 - **累计 Token 数是可选项。** 如果个人主页有显示，可以按原样提供数值、单位和所属产品。累计用量不会算作年度用量。
 - **交付时**，聊天回复中会分列已知和未知资料。网页里不会出现这两份清单。
+
+### 如何从 ChatGPT 导出聊天记录
+
+想先看故事，可以跳过这一步。想统计活跃天数、聊天次数或词频，建议导出指定期间的完整记录。
+
+1. **申请导出。** 登录 [ChatGPT](https://chatgpt.com/)，点击头像 → **设置 → 数据控制 → 导出数据 → 导出 → 确认导出**。手机端也可以从设置中的“数据控制”进入。若 App 提示转到网页，请登录同一账号继续。
+2. **下载 ZIP。** 留意账号关联的邮箱或短信，可能需要等候最多 7 天。通过设置申请的下载链接在收到后 **24 小时**内有效，请用申请导出的账号登录下载。
+3. **解压并挑出对话。** 把 ZIP 解压到仓库外的私人目录。若有 `index.html`，可以打开它并选择解压目录，核对记录是否齐全。找到 `conversations.json` 或分成多份的对话 JSON，只把愿意用于回顾的对话文件放入单独的工作文件夹。不要公开下载链接或上传整个压缩包。
+4. **在 Codex 中打开这个工作文件夹**，把下方示例里的年份和时区换成自己的。多份文件请一起提供，避免漏算。
+
+```text
+$chatgpt-wrapped 只读取当前文件夹里的对话 JSON，按 Asia/Shanghai 时区做 2026 年回顾。
+先检查文件结构、日期范围和重复消息。统计有依据的项目，缺失的不要猜。生成中文离线 HTML。
+```
+
+个人账号也可以通过 [OpenAI 隐私门户](https://privacy.openai.com/) 申请下载数据。受组织管理的工作区若无导出入口，请联系管理员。详见 [OpenAI 官方导出指南](https://help.openai.com/zh-hans-cn/articles/7260999-exporting-your-chatgpt-history-and-data)。
 
 > **分享前请注意**　离线 HTML 内含你的个人故事和整封信。建议只分享检查过的总结卡。原始聊天、`book.json` 和生成的网页请放在仓库之外。离线指生成后的浏览方式，制作时模型能接触哪些资料取决于你的运行环境和授权。
 
@@ -89,7 +104,7 @@ git clone https://github.com/HPJake/chatgpt-wrapped.git "$HOME/.codex/skills/cha
 
 ```text
 $chatgpt-wrapped Create my year in review in English using the memories and conversations you can access.
-Look for my catchphrase and most-used word. In the letter, bring back one small moment I might have forgotten.
+Look for my catchphrase and most-used content word. In the letter, bring back one small moment I might have forgotten.
 Give me a single offline HTML file.
 ```
 
@@ -108,9 +123,25 @@ Download any page as a PNG with its text, background, and artwork. The final pag
 ### What to provide
 
 - **Memories or a few conversations are enough to start.** The skill only uses material available to the current session that you authorize. If needed, share one moment you remember. A single quote is labeled as such. When a ranking cannot be established, the recap can highlight a meaningful keyword.
-- **For statistics**, provide your personal `conversations.json` for the requested period, its coverage, and your time zone. Catchphrases are checked across conversations. Word rankings require actual counts from segmented text. Missing image records are never counted as zero.
+- **For statistics**, follow the export steps below and specify your time zone. Word counts exclude function words such as “the” and “of”, fillers, and meaningless fragments. Catchphrases keep their original wording. Missing image records are never counted as zero.
 - **Lifetime token usage is optional.** If your profile shows a total, you can provide the displayed number, unit, and product. Lifetime usage is kept separate from annual activity.
 - **On delivery**, the chat reply lists what is known and what remains unknown. These lists stay out of the HTML.
+
+### How to export your ChatGPT history
+
+Skip this step for a story based on available memories. For active days, conversation counts, or word rankings, use records covering the full period.
+
+1. **Request an export.** Sign in to [ChatGPT](https://chatgpt.com/). Open your profile menu, then **Settings → Data controls → Export data → Export → Confirm export**. On mobile, start in your account's data controls. If the app sends you to the web, continue with the same account.
+2. **Download the ZIP.** Watch for an email or text message. Delivery can take up to 7 days. Links requested through Settings expire **24 hours after receipt**. Sign in with the account that requested the export.
+3. **Extract only what you need for the recap.** Unzip the archive in a private directory outside the repository. If it contains `index.html`, open it and select the extracted folder to check coverage. Copy `conversations.json` or the relevant conversation JSON parts into a separate working folder. Keep the download link private and avoid sharing the full archive.
+4. **Open that working folder in Codex.** Replace the year and time zone below with your own. Include all relevant parts of a split export.
+
+```text
+$chatgpt-wrapped Use only the conversation JSON files in this folder for my 2026 recap in America/New_York time.
+Check the format, date coverage, and duplicate messages first. Use only supported figures. Create an offline HTML file in English.
+```
+
+Personal account holders can also request a download via the [OpenAI Privacy Portal](https://privacy.openai.com/). If your managed workspace has no export option, ask your administrator. See [OpenAI’s export guide](https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data).
 
 > **Before sharing**　The complete HTML contains personal stories and the full letter. Review the share card before posting it. Keep chat exports, `book.json`, and generated recaps outside the repository. Offline viewing applies to the finished file. Model access during creation depends on your environment and permissions.
 
