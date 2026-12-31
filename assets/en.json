@@ -103,5 +103,14 @@
   "myPhrase": "My chosen phrase",
   "myWord": "My chosen word",
   "chooseWords": "Choose a phrase or word",
-  "localWords": "Your choices last until you close or reload this page. Download the page to keep them."
+  "localWords": "Your choices last until you close or reload this page. Download the page to keep them.",
+  "topics": "Topics",
+  "topicKicker": "Our conversations",
+  "topThree": "Your top three topics",
+  "fewerTopics": "Your most discussed topics",
+  "seenTopics": "Topics we explored",
+  "topicCount": "× {n}",
+  "topicTotal": "Based on {n} distinct chats, counted once each.",
+  "topicTies": "Other topics tied with the last entry: {n}.",
+  "unranked": "From available conversations, in no particular order."
 }

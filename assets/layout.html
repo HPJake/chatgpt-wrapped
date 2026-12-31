@@ -610,6 +610,15 @@ html:not(:lang(zh)) [data-page=letter] p{font-family:var(--serif)}
 }
 
 
+body[data-page=topics]{--glow:#ffcb87;--wash:#93baff;--mist:#c8caff}
+#copy .topic-heading{font-size:clamp(26px,min(3.55vw,6vh),70px)}
+#copy .topic-list{padding:0;list-style:none;margin:clamp(12px,2vh,32px) 0 0}
+.topic-list li{display:flex;align-items:center;gap:.52em;padding:.38em 0;border-bottom:1px solid #2445bd30;font-size:clamp(20px,min(2.3vw,4.2vh),46px);font-weight:650;line-height:1.25}
+.topic-list b{flex:none;display:grid;place-items:center;border-radius:50%;background:var(--orbit);color:#fff;font:600 .55em var(--mono);width:2.1em;height:2.1em}
+.topic-list b:empty{width:.82em;height:.82em;margin-inline:.64em}
+.topic-list span{min-width:0}
+.topic-list small{margin-inline-start:auto;white-space:nowrap;color:var(--sky);font-size:.67em}
+#copy .topic-list+p{font-size:clamp(13px,1.15vw,21px);margin-top:.72em;line-height:1.45}
 body[data-page=voice]{--glow:#ffcc93;--wash:#8bc9ff;--mist:#ecdcff}
 #copy .voice-entry{font-size:clamp(27px,min(3.6vw,6vh),76px);overflow-wrap:anywhere;line-height:1.18}
 #copy .voice-entry small{display:block;font:500 clamp(13px,1.12vw,20px)/1.5 var(--sans);letter-spacing:.05em;margin-bottom:.28em}
@@ -652,6 +661,8 @@ const cover='<h1>ChatGPT<i>'+e(L.title)+'</i></h1>';
 add('knot',L.cover,'',cover+'<p class="intro">'+clean(book.opening)+'</p>',L.start,book.basis,book.sourceTitle);
 if(statsOf(personal).length)add('stats',L.stats,L.yearLabel,'','',book.countBasis,L.basis);
 if(hasUsage(personal))add('tokens','Tokens',L.total,'','',book.tokens.basis,L.basis);
+const orbitColors=['#2046c8','#d54522','#6b46b4'];
+if(book.topics)add('topics',L.topics,L.topicKicker,'','',book.topics.basis);
 for(const item of book.stories){
  const kind=item.kind||'art';
  let text=heading(item.title,item.accent)+paragraph(item.body);
@@ -679,6 +690,16 @@ function content(type,html){
   const v=tokenFigure(personal),rounded=/^约/.test(v);
   const t=rounded?e(v).replace(/^约\s*/,'<small class="about">约</small>').replace(/\s*([万亿])$/,'<small>$1</small>'):e(v);
   return '<h2 id="usage"><span id="tally" class="'+(rounded?'rounded':'exact')+'" style="--numberWidth:'+Math.min(10.5,76/(v.length+.8))+'vw">'+t+'</span><i class="t-unit">tokens</i></h2><p class="scope">'+e(L.total)+'</p>'+paragraph(book.tokens.line)
+ }
+ if(type==='topics'){
+  const {items,total,extraTies}=book.topics;
+  const title=total?(items.length===3?L.topThree:L.fewerTopics):L.seenTopics;
+  const number=n=>n.toLocaleString(book.lang);
+  const list=items.map((row,i)=>'<li style="--orbit:'+orbitColors[i]+'"><b>'+(total?number(row.rank):'')+'</b><span dir="auto">'+e(row.name)+'</span>'+
+   (total?'<small>'+e(L.topicCount.replace('{n}',number(row.count)))+'</small>':'')+'</li>').join('');
+  let note=total?L.topicTotal.replace('{n}',number(total)):L.unranked;
+  if(extraTies)note+=' '+L.topicTies.replace('{n}',number(extraTies));
+  return '<h2 class="topic-heading">'+e(title)+'</h2><ol class="topic-list">'+list+'</ol>'+paragraph(note)
  }
  if(type==='voice'){
   let rows='';
@@ -1670,6 +1691,17 @@ async function savePage(cardOnly=false){
 }
 $('#save').onclick=()=>savePage();
 
+function topicOrbits(){
+ const {items,total}=book.topics;
+ const rings=items.map((row,i)=>{
+  const r=278-i*69,c=orbitColors[i],fraction=total?row.count/total:1;
+  const angle=total?fraction*360-90:[-45,126,210][i];
+  return '<circle r="'+r+'" stroke="'+c+'" opacity=".15" stroke-width="22"/>'+
+   '<circle r="'+r+'" stroke="'+c+'" stroke-width="'+(total?22:5)+'" pathLength="1" stroke-dasharray="'+fraction+' 1" transform="rotate(-90)"/>'+
+   '<g transform="rotate('+angle+')"><circle cx="'+r+'" r="21" stroke="#fff7e4" stroke-width="6" fill="'+c+'"/></g>'
+ }).join('');
+ return rings+'<g class="glint"><path fill="#f85931" d="M0-94Q9-9 94 0Q9 9 0 94Q-9 9-94 0Q-9-9 0-94Z"/><circle r="13" fill="#fff7e4"/></g>'
+}
 function voicePrint(){
  const seed=Array.from(voice.phrase?.text||chosen.phrase||voice.word?.text||chosen.word||'…');
  let marks='';
@@ -1699,8 +1731,9 @@ function installArt(type){
  el.ready=poster(i);el.ready.then(c=>el.prepend(c));$('#posterSave').onclick=()=>savePage(true);
  $('#postReplay').onclick=()=>show(index-1);
  }else{
- const shape={tree,eye,letter,voice:voicePrint,nickname:bubble,stats:spiral,tokens:flame}[type];
+ const shape={tree,eye,letter,topics:topicOrbits,voice:voicePrint,nickname:bubble,stats:spiral,tokens:flame}[type];
  el.innerHTML=svg(shape())
+ if(type==='topics')el.setAttribute('aria-hidden','true')
  }
  if(type==='letter'){lightSky();cinema.preload()}
  if(['stats','calendar','tokens'].includes(type)){

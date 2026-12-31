@@ -70,6 +70,47 @@ def artwork(fragment):
     return ''.join(ET.tostring(child, encoding='unicode') for child in root)
 
 
+def topic_page(data, chat_count):
+    check('topics' in data, 'Review the three most discussed fields. Supply topics per references/format.en.md, or null only if no safe field is known.')
+    source = data['topics']
+    if source is None:
+        return None
+    page = text_fields(source, 'mode basis')
+    ranked = page['mode'] == 'ranked'
+    check(ranked or page['mode'] == 'observed', 'topics.mode must be ranked or observed')
+    items = source.get('items')
+    check(isinstance(items, list) and items, 'Supply all eligible topics.items')
+    rows, names = [], set()
+    for entry in items:
+        row = text_fields(entry, 'name')
+        key = row['name'].casefold()
+        check(key not in names, 'Merge duplicate topic names before counting')
+        names.add(key)
+        if ranked:
+            n = entry.get('count')
+            check(type(n) is int and n > 0, 'Each ranked topic needs a positive distinct-chat count')
+            row['count'] = n
+        else:
+            check('count' not in entry, 'Observed topics cannot carry counts')
+        rows.append(row)
+    if ranked:
+        total, excluded = source.get('total'), source.get('excluded', 0)
+        check(type(total) is int and 0 < total <= 9007199254740991 and type(excluded) is int and excluded >= 0,
+              'Supply a positive topics.total and a nonnegative excluded count')
+        check(chat_count is None or total == chat_count, 'topics.total must match counts[1] for this period')
+        check(sum(r['count'] for r in rows) + excluded == total, 'Classify each distinct chat once. Include all fields and excluded chats.')
+        rows.sort(key=lambda r: -r['count'])
+        page['total'] = total
+        if len(rows) > 3:
+            page['extraTies'] = sum(r['count'] == rows[2]['count'] for r in rows[3:])
+        for index, row in enumerate(rows[:3]):
+            row['rank'] = rows[index-1]['rank'] if index and rows[index-1]['count'] == row['count'] else index+1
+    else:
+        check(len(rows) <= 3 and 'total' not in source, 'Select up to three observed fields without a total')
+    page['items'] = rows[:3]
+    return page
+
+
 def validate(data):
     b = text_fields(data, 'lang opening basis summary', 'sourceTitle nickname farewell recipient')
     check(re.fullmatch('[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*', b['lang']), 'Use a language tag')
@@ -100,6 +141,7 @@ def validate(data):
         check(counts[0] is None or counts[0]<=366, 'Invalid day count')
         b.update(text_fields(data, 'countBasis'))
         b['counts'] = counts
+    b['topics'] = topic_page(data, counts[1])
     if data.get('tokens') is not None:
         t = text_fields(data['tokens'], 'value basis', 'line')
         check(re.search(r'\d',t['value']) and len(t['value'])<=36, 'Expected a displayed cumulative quantity')

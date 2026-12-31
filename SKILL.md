@@ -17,6 +17,12 @@ Ask once in chat about a missing optional lifetime token total, following sectio
 
 Check sources and scope before using any numbers. Leave unknowns out and retain verified zeroes. For a complete personal conversations.json, follow the local statistics section in the [rendering guide](references/format.en.md). Keep exports local.
 
+## Required scene: the three most discussed fields
+
+Before the individual stories, after any statistics and tokens, explicitly list the user's THREE most discussed fields together on a dedicated page. The renderer requires `topics` in book.json. Follow the [topics schema](references/format.en.md). A few representative stories, frequent words, or a note in chat cannot replace the page.
+
+Count one primary field per distinct in-scope chat, based on what the user asked about. Merge synonyms and subtopics consistently. Use all eligible fields for ranking and account for mixed, unknown or withheld chats in the denominator only. Keep ties. With incomplete evidence use up to three grounded fields without ranking or figures. Never invent a field to reach three. Only use null after checking that there are no safe fields. Repeat the results in the final chat list and explain unknown rankings there.
+
 ## Two required scenes before the award
 
 1. After the last story, always show the user's phrase AND most-used content word together. Review both independently, even for an edition based on memories alone. Follow section 3 of the writing prompt. With complete original messages, exclude function words, fillers, boilerplate and noise before counting content words. Review the top results in context and rerun with extra stop words for the language if needed. Reject meaningless keywords even in memory-only recaps. Preserve the exact wording of meaningful catchphrases. Compare recurring phrases locally using the [rendering guide](references/format.en.md). With less evidence, use a verified quote and a grounded keyword without claiming frequency. Supply both keys in `voice`. If an item is genuinely unavailable or unsafe after review, use null for that item so the reader can choose one. Never invent a quote or silently leave out this scene.
@@ -55,6 +61,6 @@ Unless the user reserves testing for themselves, perform the following checks. O
 
 ## Finish the chat reply
 
-After the link and brief introduction, always end with the two localized lists specified under “Delivery in chat” in the writing prompt. In Chinese, use **已知资料清单** and **未知资料清单**. Include evidence scope and distinguish the phrase, word, nickname and lifetime tokens individually. Mention any unconfirmed ranking or missing data there. Keep both lists outside the recap. Never disclose sensitive material.
+After the link and brief introduction, always end with the two localized lists specified under “Delivery in chat” in the writing prompt. In Chinese, use **已知资料清单** and **未知资料清单**. Include evidence scope and distinguish the three most discussed fields, phrase, word, nickname and lifetime tokens individually. Mention any unconfirmed ranking or missing data there. Keep both lists outside the recap. Never disclose sensitive material.
 
 For a user who asks to read the Chinese originals, provide the [Chinese writing prompt](references/writing.md) or [Chinese rendering guide](references/format.md). The English instructions apply to all output languages. There is no need to load both translations for one run.

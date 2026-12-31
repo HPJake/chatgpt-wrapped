@@ -103,5 +103,14 @@
   "myPhrase": "我选的一句话",
   "myWord": "我选的词",
   "chooseWords": "自己选一句或一个词",
-  "localWords": "只留在这次打开的回顾里。想留存，可以保存整页。"
+  "localWords": "只留在这次打开的回顾里。想留存，可以保存整页。",
+  "topics": "聊天领域",
+  "topicKicker": "我们聊了些什么",
+  "topThree": "聊得最多的三个领域",
+  "fewerTopics": "聊得最多的领域",
+  "seenTopics": "聊过的领域",
+  "topicCount": "{n} 次",
+  "topicTotal": "共 {n} 段独立对话，每段只计一次。",
+  "topicTies": "另有 {n} 个领域与最后一项并列。",
+  "unranked": "根据现有记录整理，不分先后。"
 }

@@ -34,7 +34,7 @@ git clone https://github.com/HPJake/chatgpt-wrapped.git "$HOME/.codex/skills/cha
 
 ```text
 $chatgpt-wrapped 帮我做今年的 ChatGPT 年度回顾。用简体中文，先从你能看到的记忆和对话开始。
-找找我的口头禅和最常用的实词。写信时，挑一件我自己可能已经忘了的小事。最后给我一份离线 HTML。
+单独列出我聊天最多的三个领域，找找我的口头禅和最常用的实词。写信时，挑一件我自己可能已经忘了的小事。最后给我一份离线 HTML。
 ```
 
 ### 你会看到什么
@@ -42,6 +42,7 @@ $chatgpt-wrapped 帮我做今年的 ChatGPT 年度回顾。用简体中文，先
 | 章节 | 内容 |
 | --- | --- |
 | 相遇 | 有记录支持时，揭晓活跃天数、聊天次数、生成图片数。累计 Token 用量单独成页。 |
+| 聊天最多的三个领域 | 按独立对话数排序，列出前三、各自次数和对话总数。资料不全时只列有依据的领域，不作排名。 |
 | 这一年的故事 | 从你改过的句子、走过的弯路或做成的作品中选材，按个人经历绘制互动插图。 |
 | 你的用词和我的花名 | 口头禅和常用词放在同一页。下一页揭晓你给 GPT 的花名。没找到时，会留下一句“或许明年，你会给我取一个。” |
 | 个人画像 | 先颁发专属勋章，再请出可以拖动旋转的 3D 小人。 |
@@ -104,7 +105,7 @@ git clone https://github.com/HPJake/chatgpt-wrapped.git "$HOME/.codex/skills/cha
 
 ```text
 $chatgpt-wrapped Create my year in review in English using the memories and conversations you can access.
-Look for my catchphrase and most-used content word. In the letter, bring back one small moment I might have forgotten.
+Show my three most discussed topics on a separate page. Look for my catchphrase and most-used content word. In the letter, bring back one small moment I might have forgotten.
 Give me a single offline HTML file.
 ```
 
@@ -113,6 +114,7 @@ Give me a single offline HTML file.
 | Chapter | What you’ll find |
 | --- | --- |
 | Time together | Active days, chats, and generated images when the records support them. A verified lifetime token total gets its own page. |
+| Top three topics | See the three fields you discussed most, with distinct chat counts and the overall total. Partial records produce an unranked selection. |
 | Stories | Personal illustrations and interactions based on things you wrote, revised, learned, or built. |
 | Your words and GPT’s nickname | A phrase and a word share one page. The next reveals your nickname for GPT or invites you to give it one next year. |
 | Your portrait | A personal medal, followed by a 3D character you can drag to rotate. |

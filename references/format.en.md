@@ -11,6 +11,7 @@ Prepare one UTF-8 JSON object outside the skill directory. Use plain text for co
 | `sourceTitle`, `farewell` | Optional label for the evidence note and a closing line. The latter can also appear on the card. |
 | `counts`, `countBasis` | Optional array in the order [active days, distinct chats, generated images]. Each value is a nonnegative integer or `null`. Include a description of scope in `countBasis` whenever any count is known. If all are unknown, omit both fields. |
 | `tokens` | Optional object. Use a string `value` with the lifetime total, retaining scale and any approximation without repeating the word tokens. Include `basis` for the source and scope, and optionally `line` for a brief personal response. Omit the object if you have only annual usage, a peak or an inferred estimate. |
+| `topics` | Required. See the top-three topic page below. |
 | `stories` | Ordered array of story objects, usually one to four. See below. |
 | `nickname` | Optional verified name the user calls GPT. Exclude the user's own handle. |
 | `voice` | Required object with both `phrase` and `word`. See the words section. |
@@ -19,6 +20,14 @@ Prepare one UTF-8 JSON object outside the skill directory. Use plain text for co
 | `recipient` | Optional preferred name of the reader only. No prefix or punctuation. Omit when unknown. This is independent of `nickname`, the name for GPT. |
 | `letter` | A nonempty array of body paragraphs. No heading, salutation or signature. The page inserts the localized greeting and ChatGPT signature. |
 | `music` | Optional. The original instrumental is included by default. Set to false to omit both audio and its control. |
+
+## Top three topics
+
+Supply `topics` separately from `stories`. The renderer inserts one page between the available statistics and the first story. Review this field when migrating older books. Keep labels short and use a localized, safe `basis` describing coverage and classification. Do not include chat IDs, raw messages, or private labels.
+
+- Complete records: set `mode` to `ranked`. Provide `total` (all distinct chats in scope, consistent with counts[1]), `excluded` (mixed, unknown and withheld chats), and `items` with every eligible field, each containing a unique `name` and positive integer `count`. Do not truncate before rendering. Counts plus excluded must equal total. The renderer selects up to three, ranks ties equally, preserves input order within ties and notes additional ties at the cutoff. Only the selected names go into HTML.
+- Partial records: use `mode` = `observed` and one to three `items` with `name` only. Leave out totals and rankings. Use JSON null for `topics` only after review if no field is safe to show. The key cannot be omitted.
+- Translate the topic labels too. Retain the literal `{n}` placeholder in `topicCount`, `topicTotal` and `topicTies`.
 
 ## Words and nickname
 
